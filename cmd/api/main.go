@@ -15,6 +15,14 @@ func main() {
 	// route health
 	r.Get("/health", handler.HeathHandler)
 
+	r.Route("/runs", func(r chi.Router) {
+		r.Post("/", handler.CreateRun)
+		r.Get("/", handler.GetRuns)
+		r.Get("/{id}", handler.GetRunByID)
+		r.Put("/{id}", handler.UpdateRun)
+		r.Delete("/{id}", handler.DeleteRun)
+	})
+
 	log.Println("Server running on :8080")
 	err := http.ListenAndServe(":8080", r)
 	if err != nil {
